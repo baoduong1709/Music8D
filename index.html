@@ -1,49 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Music 8D Web App</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <div class="container">
-        <h1>🎧 Music 8D Converter</h1>
-        <p>Biến nhạc thường thành nhạc 8D ngay trên trình duyệt</p>
-        
-        <div class="player">
-            <input type="file" id="audioFile" accept="audio/*">
-            
-            <div class="controls">
-                <button id="playBtn" disabled>▶ Play</button>
-                <button id="pauseBtn" disabled>⏸ Pause</button>
-                <button id="stopBtn" disabled>⏹ Stop</button>
-            </div>
-            
-            <div class="effects">
-                <label class="switch">
-                    <input type="checkbox" id="effectToggle" checked>
-                    <span class="slider"></span>
-                </label>
-                <span>Hiệu ứng 8D</span>
-                
-                <div class="speed-control">
-                    <label for="rotationSpeed">Tốc độ xoay:</label>
-                    <input type="range" id="rotationSpeed" min="0.1" max="2" step="0.1" value="0.5">
-                    <span id="speedValue">0.5x</span>
-                </div>
-            </div>
-            
-            <div class="visualizer">
-                <canvas id="visualizer"></canvas>
-            </div>
-            
-            <div class="song-info">
-                <p id="currentSong">Chưa chọn bài hát</p>
-            </div>
+      <h1>🎧 Music 8D Converter</h1>
+      <p>Biến nhạc thường thành nhạc 8D ngay trên trình duyệt</p>
+
+      <div class="player">
+        <div class="input-section">
+          <div class="file-input">
+            <input type="file" id="audioFile" accept="audio/*" />
+            <label for="audioFile">📁 Chọn file nhạc</label>
+          </div>
+
+          <div class="youtube-input">
+            <input
+              type="text"
+              id="youtubeUrl"
+              placeholder="Paste YouTube link here..."
+            />
+            <button id="downloadBtn">📥 Tải về</button>
+          </div>
         </div>
+
+        <div class="controls">
+          <button id="playBtn" disabled>▶ Play</button>
+          <button id="pauseBtn" disabled>⏸ Pause</button>
+          <button id="stopBtn" disabled>⏹ Stop</button>
+        </div>
+
+        <div class="effects">
+          <label class="switch">
+            <input type="checkbox" id="effectToggle" checked />
+            <span class="slider"></span>
+          </label>
+          <span>Hiệu ứng 8D</span>
+
+          <div class="speed-control">
+            <label for="rotationSpeed">Tốc độ xoay:</label>
+            <input
+              type="range"
+              id="rotationSpeed"
+              min="0.1"
+              max="2"
+              step="0.1"
+              value="0.5"
+            />
+            <span id="speedValue">0.5x</span>
+          </div>
+        </div>
+
+        <div class="visualizer">
+          <canvas id="visualizer"></canvas>
+        </div>
+
+        <div class="song-info">
+          <p id="currentSong">Chưa chọn bài hát</p>
+        </div>
+
+        <div class="playlist-section">
+          <h3>📝 Playlist</h3>
+          <div id="playlist" class="playlist"></div>
+        </div>
+      </div>
     </div>
-    
+
     <script src="script.js"></script>
-</body>
+  </body>
 </html>

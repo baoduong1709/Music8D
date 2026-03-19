@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test Download Button</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        font-size: 16px;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 5px;
+      }
+      button:hover {
+        background: #764ba2;
+      }
+      #result {
+        margin-top: 20px;
+        padding: 10px;
+        background: #f0f0f0;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Test YouTube Download</h1>
+
+    <input
+      type="text"
+      id="youtubeUrl"
+      placeholder="Paste YouTube link here..."
+    />
+    <button id="downloadBtn">📥 Test Download</button>
+
+    <div id="result"></div>
+
+    <script>
+      const downloadBtn = document.getElementById("downloadBtn");
+      const youtubeUrl = document.getElementById("youtubeUrl");
+      const result = document.getElementById("result");
+
+      console.log("Elements:", { downloadBtn, youtubeUrl, result });
+
+      downloadBtn.addEventListener("click", async () => {
+        console.log("Button clicked!");
+        result.innerHTML = "Button clicked! Processing...";
+
+        const url = youtubeUrl.value.trim();
+        console.log("URL:", url);
+
+        if (!url) {
+          result.innerHTML = "❌ Please enter a YouTube URL";
+          return;
+        }
+
+        try {
+          result.innerHTML = "⏳ Fetching from API...";
+
+          const response = await fetch(
+            "http://localhost:3002/api/download-audio",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ url }),
+            },
+          );
+
+          console.log("Response status:", response.status);
+          const data = await response.json();
+          console.log("Response data:", data);
+
+          if (data.success) {
+            result.innerHTML = `✅ Success!<br>Title: ${data.title}<br>Audio URL: ${data.audioUrl}`;
+          } else {
+            result.innerHTML = `⚠️ ${data.error || data.message}`;
+          }
+        } catch (error) {
+          console.error("Error:", error);
+          result.innerHTML = `❌ Error: ${error.message}`;
+        }
+      });
+    </script>
+  </body>
+</html>
